@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* ─── Design System Tokens ─────────────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-primary:                   #5d5f5f;
+  --color-on-primary:                #ffffff;
+  --color-primary-container:         #ffffff;
+  --color-on-primary-container:      #747676;
+  --color-inverse-primary:           #c6c6c7;
+  --color-secondary:                 #5c5f61;
+  --color-on-secondary:              #ffffff;
+  --color-secondary-container:       #e0e3e5;
+  --color-on-secondary-container:    #626567;
+  --color-tertiary:                  #5d5f5f;
+  --color-on-tertiary:               #ffffff;
+  --color-tertiary-container:        #ffffff;
+  --color-on-tertiary-container:     #747676;
+  --color-error:                     #ba1a1a;
+  --color-on-error:                  #ffffff;
+  --color-error-container:           #ffdad6;
+  --color-on-error-container:        #93000a;
+  --color-surface:                   #faf8ff;
+  --color-surface-dim:               #d2d9f4;
+  --color-surface-bright:            #faf8ff;
+  --color-surface-container-lowest:  #ffffff;
+  --color-surface-container-low:     #f2f3ff;
+  --color-surface-container:         #eaedff;
+  --color-surface-container-high:    #e2e7ff;
+  --color-surface-container-highest: #dae2fd;
+  --color-on-surface:                #131b2e;
+  --color-on-surface-variant:        #444748;
+  --color-inverse-surface:           #283044;
+  --color-inverse-on-surface:        #eef0ff;
+  --color-outline:                   #747878;
+  --color-outline-variant:           #c4c7c8;
+  --color-surface-tint:              #5d5f5f;
+  --color-background:                #faf8ff;
+  --color-on-background:             #131b2e;
+  --color-surface-variant:           #dae2fd;
+  --color-primary-fixed:             #e2e2e2;
+  --color-primary-fixed-dim:         #c6c6c7;
+  --color-on-primary-fixed:          #1a1c1c;
+  --color-on-primary-fixed-variant:  #454747;
+  --color-secondary-fixed:           #e0e3e5;
+  --color-secondary-fixed-dim:       #c4c7c9;
+  --color-on-secondary-fixed:        #191c1e;
+  --color-on-secondary-fixed-variant:#444749;
+  --color-tertiary-fixed:            #e2e2e2;
+  --color-tertiary-fixed-dim:        #c6c6c7;
+  --color-on-tertiary-fixed:         #1a1c1c;
+  --color-on-tertiary-fixed-variant: #454747;
+  --color-text-muted:                #94A3B8;
+  --color-hologram-start:            #A5B4FC;
+  --color-hologram-end:              #FBCFE8;
+
+  /* Spacing */
+  --spacing-stack-xl:    8rem;
+  --spacing-stack-md:    4rem;
+  --spacing-stack-sm:    2rem;
+  --spacing-gutter:      2rem;
+  --spacing-margin-page: 1.5rem;
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────────────────── */
+@utility font-display-hero      { font-family: 'Space Grotesk', sans-serif; }
+@utility font-headline-lg       { font-family: 'Space Grotesk', sans-serif; }
+@utility font-headline-lg-mobile{ font-family: 'Space Grotesk', sans-serif; }
+@utility font-headline-md       { font-family: 'Space Grotesk', sans-serif; }
+@utility font-label-caps        { font-family: 'Space Grotesk', sans-serif; }
+@utility font-body-lg           { font-family: 'Hanken Grotesk', sans-serif; }
+@utility font-body-md           { font-family: 'Hanken Grotesk', sans-serif; }
+@utility font-technical-sm      { font-family: 'Space Mono', monospace; }
+
+@utility text-display-hero {
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility text-headline-lg {
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+@utility text-headline-lg-mobile {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+@utility text-headline-md {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+@utility text-body-lg {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+@utility text-body-md {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@utility text-label-caps {
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+@utility text-technical-sm {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* ─── Global ────────────────────────────────────────────────────────────────── */
+body {
+  background-color: #faf8ff;
+  color: #131b2e;
+  overflow-x: hidden;
+  cursor: crosshair;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+::selection {
+  background-color: rgba(165, 180, 252, 0.3);
+}
+
+/* ─── Glass Card ────────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(165, 180, 252, 0.15) 0%,
+    rgba(251, 207, 232, 0.1) 50%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.glass-card:hover::after {
+  opacity: 1;
+}
+
+/* ─── Holographic Border ────────────────────────────────────────────────────── */
+.holographic-border {
+  position: relative;
+  background: white;
+}
+.holographic-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(45deg, #A5B4FC, #FBCFE8, #A5B4FC);
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+.holographic-border:hover::before {
+  opacity: 0.8;
+}
+
+/* ─── Reveal Animation ──────────────────────────────────────────────────────── */
+.reveal-section {
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-section.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ─── Float Animation ───────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ─── Custom Glow Shadow ────────────────────────────────────────────────────── */
+.shadow-glow-cyan {
+  box-shadow: 0 0 40px rgba(165, 180, 252, 0.15);
+}
+
+/* ─── Mega Menu Slide-in ────────────────────────────────────────────────────── */
+@keyframes mega-slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mega-menu-panel {
+  animation: mega-slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Material Icons ────────────────────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
