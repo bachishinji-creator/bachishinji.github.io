@@ -1,9 +1,9 @@
 import useReveal from '../hooks/useReveal';
 import GlassCard from '../components/ui/GlassCard';
 import MagicRings from '../components/ui/magicring';
+import avatarImg from '../assets/avatar.jpg';
 
-const AVATAR_URL =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuBMt1BIsS2z-U6-0W2M6uD1oE7H-_X6fLhM0z6N_f_w6o-G4U9n5H-G7k_r9z-H_k=s1024';
+const AVATAR_URL = avatarImg;
 
 const FEATURE_IMG_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuAwAxZqKPKr-YgRCdGV47FS8usrqiIylTfBLb2YpCmQe7YCC4jCfm_KJrm_kboxDpIxH3Tp1QmdBMnX9tliJqbNskK3Y5KqD33261colGiYbCIT1qWP7saESaxZcZu8h0Og9CFrlLw_r9fsqB2wzi3SpED2VUVKiI0UXLXCIEyXfBGcv7RBS4xafKsDqNEG2EW6cJkvS7d-gfWlYdTY9YVfaMH2Hxr3Qob0a4azaFrO1CyFxj-LmN9zuKKRJSHV-Xzos1uaEcMoQCaN';
@@ -76,7 +76,7 @@ const Home = () => {
           </div>
 
           <h1 className="font-display-hero text-display-hero text-on-surface leading-none">
-            一只德牧<br />
+            大耳朵呼噜<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-hologram-start to-primary">
               AI 产品经理
             </span>
